@@ -1,0 +1,23 @@
+/* RESET BÁSICO */
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f0f2f5; /* Color de fondo gris suave global */
+}
+
+/* Arreglo para que el Layout de Antd ocupe toda la pantalla */
+.ant-layout {
+  min-height: 100vh;
+}
+
+/* Quitar bordes feos del menú */
+.ant-menu-horizontal {
+  border-bottom: none !important;
+}
+
+/* Hacer que los inputs se vean bien */
+.ant-input-lg {
+  font-size: 16px;
+}

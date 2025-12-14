@@ -1,0 +1,36 @@
+.custom-radio-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.custom-radio-button {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+  background-color: #ffffff;
+}
+
+.custom-radio-button input[type="radio"] {
+  /* Ocultamos el radio button original de HTML */
+  display: none;
+}
+
+.custom-radio-button span {
+  color: rgba(0, 0, 0, 0.88);
+}
+
+/* ESTILO CUANDO ESTÁ SELECCIONADO */
+.custom-radio-button.checked {
+  background-color: #1677ff;
+  border-color: #1677ff;
+}
+
+.custom-radio-button.checked span {
+  color: #ffffff;
+  font-weight: 500;
+}

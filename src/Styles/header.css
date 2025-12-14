@@ -1,0 +1,68 @@
+/* ======================================== */
+/* Estilos Globales de la Aplicación        */
+/* ======================================== */
+
+
+/* ======================================== */
+/* Estilos Específicos del Header           */
+/* ======================================== */
+.header {
+    background: #FFFFFF; /* Fondo blanco */
+    padding: 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0; /* Borde gris muy sutil */
+}
+
+.logo-container {
+    width: 300px; 
+    height: 64px;
+    padding-left: 24px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.logo {
+    max-height: 45px; 
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+
+/* ======================================== */
+/* Estilos del Menú del Header              */
+/* ======================================== */
+.header .ant-menu {
+    background: transparent;
+    border-bottom: none;
+    line-height: 62px;
+}
+
+.header .ant-menu-item a {
+    color: #333; /* Texto oscuro para contraste */
+}
+
+.header .ant-menu-item-selected {
+    border-bottom: 2px solid #C90166 !important; /* Acento Magenta */
+}
+
+.header .ant-menu-item-selected a {
+    color: #C90166 !important;
+}
+
+.header .ant-menu-item-selected,
+.header .ant-menu-item:hover {
+    background-color: transparent !important;
+}
