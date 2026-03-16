@@ -1,13 +1,5 @@
-/* ======================================== */
-/* Estilos Globales de la Aplicación        */
-/* ======================================== */
-
-
-/* ======================================== */
-/* Estilos Específicos del Header           */
-/* ======================================== */
 .header {
-    background: #FFFFFF; /* Fondo blanco */
+    background: #FFFFFF;
     padding: 0;
     position: fixed;
     width: 100%;
@@ -16,7 +8,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #f0f0f0; /* Borde gris muy sutil */
+    border-bottom: 1px solid #f0f0f0;
 }
 
 .logo-container {
@@ -41,9 +33,7 @@
 }
 
 
-/* ======================================== */
-/* Estilos del Menú del Header              */
-/* ======================================== */
+
 .header .ant-menu {
     background: transparent;
     border-bottom: none;
@@ -51,11 +41,11 @@
 }
 
 .header .ant-menu-item a {
-    color: #333; /* Texto oscuro para contraste */
+    color: #333; 
 }
 
 .header .ant-menu-item-selected {
-    border-bottom: 2px solid #C90166 !important; /* Acento Magenta */
+    border-bottom: 2px solid #C90166 !important; 
 }
 
 .header .ant-menu-item-selected a {

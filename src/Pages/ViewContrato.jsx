@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'; // <-- Importamos useCallback
+import React, { useState, useEffect, useCallback } from 'react';
 import {
     Form, Input, Button, Row, Col, DatePicker, message, Select,
     Typography, Divider, Popconfirm
@@ -35,10 +35,6 @@ const ViewContrato = () => {
     const [enlaceId, setEnlaceId] = useState(null); 
     const token = Cookies.get('token');
 
-    // --- FUNCIONES DE FETCH (MOVIMIENTOS CON useCallback) ---
-    // Envolvemos las funciones en useCallback para que no cambien en cada render
-    // y podamos usarlas de forma segura en useEffect.
-
     const fetchTipoContratos = useCallback(async () => {
         try {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/tipos-contrato`, {
@@ -49,13 +45,13 @@ const ViewContrato = () => {
                 value: tipo.id, label: tipo.nombre
             }));
             setTipoContratoOptions(tiposContratoMapped);
-            return tiposContratoMapped; // Devolvemos los datos
+            return tiposContratoMapped; 
         } catch (error) { 
             console.error('Error al obtener los tipos de contrato:', error);
             message.error('Hubo un error al obtener los tipos de contrato');
-            return []; // Devolvemos vacío
+            return [];
         }
-    }, [token]); // Depende del token
+    }, [token]);
 
     const fetchTipoInstalacion = useCallback(async () => {
         try {
@@ -67,16 +63,16 @@ const ViewContrato = () => {
                 value: instalacion.id, label: instalacion.nombre
             }));
             setTipoInstalacionOptions(tipoInstalacionMapped);
-            return tipoInstalacionMapped; // Devolvemos los datos
+            return tipoInstalacionMapped;
         } catch (error) { 
             console.error('Error al obtener los tipos de instalación:', error);
             message.error('Hubo un error al obtener los tipos de instalación');
-            return []; // Devolvemos vacío
+            return [];
         }
-    }, [token]); // Depende del token
+    }, [token]);
 
     const fetchVersionesContrato = useCallback(async (tipoContratoId) => {
-        if (!tipoContratoId) return []; // No hacemos fetch si no hay ID
+        if (!tipoContratoId) return [];
         try {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/versiones/${tipoContratoId}`, {
                 headers: { Authorization: `Bearer ${token}` }
@@ -92,11 +88,9 @@ const ViewContrato = () => {
             message.error('Hubo un error al obtener las versiones de contrato');
             return []; 
         }
-    }, [token]); // Depende del token
+    }, [token]);
 
-    // --- useEffect PRINCIPAL (REESTRUCTURADO) ---
     useEffect(() => {
-        // 1. Leer el Rol
         const userData = localStorage.getItem('user');
         if (userData) {
             try {
@@ -105,17 +99,14 @@ const ViewContrato = () => {
             } catch (e) { console.error("Error al parsear datos de usuario:", e); }
         }
 
-        // 2. Función async para cargar TODO en orden
         const loadAllData = async () => {
             setLoading(true);
             try {
-                // 2a. Cargar catálogos primero
                 const [tiposContrato, tiposInstalacion] = await Promise.all([
                     fetchTipoContratos(),
                     fetchTipoInstalacion()
                 ]);
 
-                // 2b. Cargar el contrato (¡usando la ruta /:id que corregimos en el repo!)
                 const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/${id}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
@@ -127,18 +118,16 @@ const ViewContrato = () => {
                     return;
                 }
                 
-                // 2c. Cargar las versiones del contrato específico
                 if (contratoData.id_tipoContrato) {
                     await fetchVersionesContrato(contratoData.id_tipoContrato);
                 }
 
-                // 2d. ¡Ahora sí! Llenar el formulario (ya tenemos todos los datos)
                 form.setFieldsValue({
                     cliente: `${contratoData.nombreEnlace} ${contratoData.apellidoPEnlace} ${contratoData.apellidoMEnlace}`,
                     tipoContrato: contratoData.id_tipoContrato,
                     fechaContrato: moment(contratoData.fechaContrato),
                     versionContrato: contratoData.id_versionContrato,
-                    tipoInstalacion: contratoData.ubicacion, // El ID de la instalación
+                    tipoInstalacion: contratoData.ubicacion,
                     descripcion: contratoData.descripcion,
                     estatus: contratoData.estatus,
                 });
@@ -153,18 +142,15 @@ const ViewContrato = () => {
             }
         };
 
-        loadAllData(); // Ejecutamos la carga
-
+        loadAllData();
     }, [id, token, navigate, form, fetchTipoContratos, fetchTipoInstalacion, fetchVersionesContrato]); // Incluimos las funciones de useCallback
 
     
-    // (handleTipoContratoChange se queda igual)
     const handleTipoContratoChange = (selectedValue) => {
         form.setFieldsValue({ versionContrato: null });
         fetchVersionesContrato(selectedValue);
     };
 
-    // --- ¡handleSave CORREGIDO! (Manda los 9 parámetros) ---
     const handleSave = async () => {
         try {
             const values = await form.validateFields();
@@ -173,15 +159,14 @@ const ViewContrato = () => {
             const userId = decodedToken.idUsuario || decodedToken.id; 
 
             const dataToSave = {
-                enlaceId: enlaceId,                       // 1.
-                estatus: values.estatus,                  // 2.
-                descripcion: values.descripcion,            // 3.
-                fechaContrato: values.fechaContrato.format('YYYY-MM-DD'), // 4.
-                userId: userId,                         // 5.
-                id_versionContrato: values.versionContrato,   // 6.
-                ubicacion: values.tipoInstalacion,      // 7.
-                id_tipoContrato: values.tipoContrato,       // 8.
-                // El 9no es 'contratoId', que se pasa en la URL (PATCH /contratos/:id)
+                enlaceId: enlaceId,
+                estatus: values.estatus,                
+                descripcion: values.descripcion,            
+                fechaContrato: values.fechaContrato.format('YYYY-MM-DD'), 
+                userId: userId,                         
+                id_versionContrato: values.versionContrato,  
+                ubicacion: values.tipoInstalacion,      
+                id_tipoContrato: values.tipoContrato,       
             };
 
             const response = await axios.patch(`${process.env.REACT_APP_BACKEND_URI}contratos/${id}`, dataToSave, {
@@ -205,7 +190,6 @@ const ViewContrato = () => {
         }
     };
 
-    // (handleDelete y handleCancel se quedan igual)
     const handleDelete = async () => { /* ... tu código ... */ };
     const handleCancel = () => { /* ... tu código ... */ };
 
@@ -270,7 +254,7 @@ const ViewContrato = () => {
                             </Form.Item>
                         </Col>
 
-                        {/* --- Lógica de Roles para Botones --- */}
+                        
                         <Col span={12} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             {!isEditing ? (
                                 <>
@@ -301,7 +285,7 @@ const ViewContrato = () => {
                     {enlaceId && <EnlaceInfo enlaceId={enlaceId} />}
                 </div>
 
-                {/* --- Lógica de Roles para Eliminar --- */}
+                
                 {userRole === 'Superusuario' && (
                     <div style={{ textAlign: 'center', marginTop: '24px' }}>
                         <Popconfirm

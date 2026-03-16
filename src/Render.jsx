@@ -19,15 +19,15 @@ const Render = ({ children }) => {
                 <AppHeader />
                 <Content
                     style={{
-                        padding: 0,  // SIN PADDING (Lo maneja cada página)
-                        margin: 0,   // SIN MARGEN
+                        padding: 0, 
+                        margin: 0,
                         minHeight: 280,
-                        background: '#f0f2f5', // Fondo gris suave global
+                        background: '#f0f2f5',
                         overflowY: 'auto', 
                         position: 'relative'
                     }}
                 >
-                    {/* Contenedor interno para centrar y limitar el ancho en pantallas gigantes */}
+                    
                     <div style={{ padding: '24px', maxWidth: '1600px', margin: '0 auto' }}>
                         {children}
                     </div>

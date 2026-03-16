@@ -5,7 +5,7 @@
 
 .copy-icon {
     position: absolute;
-    right: -25px; /* Ajusta esta propiedad según la posición que desees */
+    right: -25px;
     top: 50%;
     transform: translateY(-50%);
     opacity: 0;
@@ -21,24 +21,20 @@
     background-color: #f6ffed !important;
 }
 
-/* Rojo para filas de contratos inactivos o eliminados */
 .fila-inactiva td {
     background-color: #fff2f0 !important;
 }
 
-/* Naranja para filas con estatus mixtos */
 .fila-mixta td {
     background-color: #fffbe6 !important;
 }.fila-activa td {
     background-color: #f6ffed !important;
 }
 
-/* Rojo para filas de contratos inactivos o eliminados */
 .fila-inactiva td {
     background-color: #fff2f0 !important;
 }
 
-/* Naranja para filas con estatus mixtos (solo para la tabla de Enlaces) */
 .fila-mixta td {
     background-color: #fffbe6 !important;
 }

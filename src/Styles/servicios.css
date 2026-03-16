@@ -1,14 +1,14 @@
 .hover-row-servicios:hover {
-    background-color: #f0f0f0; /* Cambia este color según tu preferencia */
-    transition: background-color 0.3s ease; /* Suaviza la transición del color */
+    background-color: #f0f0f0; 
+    transition: background-color 0.3s ease;
     border-radius: 5px;
 }
 
 .fila-en-seguimiento {
-    background-color: #e6f7ff !important; /* Azul claro */
+    background-color: #e6f7ff !important;
 }
 
 .fila-concluido {
-    background-color: #f6ffed !important; /* Verde claro */
+    background-color: #f6ffed !important;
 }
 

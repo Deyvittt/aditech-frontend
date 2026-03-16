@@ -1,53 +1,48 @@
-/* Contenedor principal de la barra lateral */
 .sidebar-container {
-    background: #FFFFFF !important; /* Fondo blanco */
-    border-right: 1px solid #f0f0f0; /* Borde sutil para separar */
+    background: #FFFFFF !important; 
+    border-right: 1px solid #f0f0f0; 
     transition: width 0.2s ease-in-out;
 }
 
-/* Estilo del menú dentro de la barra */
 .sidebar-container .ant-menu {
     background: transparent !important;
     border-right: none !important;
 }
 
-/* Color del texto e iconos */
 .sidebar-container .ant-menu-item a,
 .sidebar-container .ant-menu-submenu-title,
 .sidebar-container .ant-menu-item .anticon,
 .trigger-button {
-    color: #333 !important; /* Texto oscuro */
+    color: #333 !important;
 }
 
-/* Color al pasar el mouse sobre una opción */
 .sidebar-container .ant-menu-item:hover,
 .sidebar-container .ant-menu-submenu-title:hover {
-    background: #f5f5f5 !important; /* Un gris muy claro */
+    background: #f5f5f5 !important;
 }
 
-/* Color de la opción seleccionada */
 .sidebar-container .ant-menu-item-selected {
-    background-color: #C90166 !important; /* Magenta Institucional para resaltar */
+    background-color: #C90166 !important; 
 }
 
 .sidebar-container .ant-menu-item-selected a,
 .sidebar-container .ant-menu-item-selected .anticon {
-     color: #FFFFFF !important; /* Texto blanco para contraste */
+     color: #FFFFFF !important; 
 }
 
-/* Botón para colapsar/expandir */
+
 .trigger-button {
-    color: #333 !important; /* Texto oscuro */
+    color: #333 !important;
     font-size: 18px;
     padding: 10px;
     text-align: center;
     cursor: pointer;
     transition: background 0.3s;
-    background: transparent !important; /* Le quitamos el fondo azul */
+    background: transparent !important; 
 }
 
 .trigger-button:hover {
-    background: #f5f5f5 !important; /* Efecto hover sutil */
+    background: #f5f5f5 !important;
 }
 
 .ant-layout-sider-trigger {

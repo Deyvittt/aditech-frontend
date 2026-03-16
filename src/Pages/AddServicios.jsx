@@ -11,34 +11,29 @@ import LoadingSpinner from "../components/LoadingSpinner";
 const { TextArea } = Input;
 const { Title } = Typography;
 
-// --- Colores Institucionales ---
-const PRIMARY_COLOR = '#009885'; // Verde Teal
+const PRIMARY_COLOR = '#009885';
 
-// Componente para subir fotos
+//Componente para subir fotos
 const PhotoUploader = ({ photoList, setPhotoList }) => {
-    const [uploading, setUploading] = useState(false);
 
-    const handleUpload = ({ file }) => {
-        setUploading(true);
+    const customRequest = ({ file, onSuccess }) => {
         const reader = new FileReader();
         reader.onload = (e) => {
             const newPhoto = {
-                uid: Date.now().toString(),
+                uid: file.uid || Date.now().toString(),
                 name: file.name,
                 status: 'done',
                 url: e.target.result,
                 originFileObj: file
             };
-            setPhotoList([...photoList, newPhoto]);
-            setUploading(false);
+            setPhotoList(prev => [...prev, newPhoto]);
+            onSuccess('ok');
         };
         reader.readAsDataURL(file);
-        return false;
     };
 
     const handleRemove = (file) => {
-        const newPhotoList = photoList.filter(photo => photo.uid !== file.uid);
-        setPhotoList(newPhotoList);
+        setPhotoList(prev => prev.filter(p => p.uid !== file.uid));
     };
 
     return (
@@ -46,12 +41,17 @@ const PhotoUploader = ({ photoList, setPhotoList }) => {
             <Upload
                 listType="picture-card"
                 fileList={photoList}
-                beforeUpload={handleUpload}
+                customRequest={customRequest}
                 onRemove={handleRemove}
                 accept="image/*"
                 multiple
             >
-                {photoList.length >= 8 ? null : <Button icon={<UploadOutlined />} loading={uploading}>{uploading ? 'Subiendo...' : 'Agregar Foto'}</Button>}
+                {photoList.length >= 8 ? null : (
+                    <div>
+                        <UploadOutlined />
+                        <div style={{ marginTop: 8 }}>Agregar Foto</div>
+                    </div>
+                )}
             </Upload>
             <p style={{ color: '#888', fontSize: '12px', marginTop: '8px' }}>
                 Máximo 8 fotos. Formatos: JPG, PNG, GIF
@@ -60,7 +60,7 @@ const PhotoUploader = ({ photoList, setPhotoList }) => {
     );
 };
 
-// Componente de Tarjetas Selectoras (Mejorado visualmente)
+
 const CustomCardSelector = ({ option, selectedValue, onChange, icon }) => {
     const id = option.id || option.idServicio || option.idServicios;
     const isSelected = selectedValue === id;
@@ -68,7 +68,6 @@ const CustomCardSelector = ({ option, selectedValue, onChange, icon }) => {
     const getColors = () => {
         if (option.nombre === 'Concluido') return { border: '#52c41a', background: '#f6ffed', text: '#52c41a' };
         if (option.nombre === 'En Seguimiento') return { border: '#fa8c16', background: '#fff7e6', text: '#fa8c16' };
-        // Default (Azul/Verde institucional)
         return { border: PRIMARY_COLOR, background: '#e6fbf9', text: PRIMARY_COLOR };
     };
     const colors = getColors();
@@ -222,9 +221,9 @@ const AddServicios = () => {
 
             message.success('¡Servicio agregado exitosamente!');
             
-            // --- CORRECCIÓN AQUÍ: Redirección a /servicios ---
+            
             navigate('/servicios'); 
-            // -------------------------------------------------
+            
 
         } catch (error) {
             console.error("Error al agregar:", error);
@@ -283,7 +282,7 @@ const AddServicios = () => {
 
                     <div style={{ marginBottom: '30px' }}>
                         <Title level={4} style={{ color: '#595959', borderBottom: '1px solid #f0f0f0', paddingBottom: '10px', marginBottom: '20px' }}>
-                            🔧 Diagnóstico y Solución
+                             Diagnóstico y Solución
                         </Title>
 
                         <div style={{ marginBottom: '24px' }}>
@@ -295,7 +294,7 @@ const AddServicios = () => {
                                         option={option}
                                         selectedValue={tipoActividadValue}
                                         onChange={setTipoActividadValue}
-                                        icon="📋"
+                                        icon=""
                                     />
                                 ))}
                             </Row>

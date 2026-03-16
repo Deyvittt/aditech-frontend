@@ -1,12 +1,11 @@
 import React from 'react';
 import { Form, Input, Button, Checkbox, message } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
-import { useNavigate } from 'react-router-dom'; // 1. Importamos useNavigate
+import { useNavigate } from 'react-router-dom';
 import '../Styles/login.css'; 
 import axios from 'axios';
 
 const Login = () => {
-    // 2. Inicializamos useNavigate
     const navigate = useNavigate();
 
     const handleLogin = async (values) => {
@@ -19,17 +18,13 @@ const Login = () => {
                 }
             );
 
-            // --- CAMBIO IMPORTANTE ---
-            // 3. Guardamos los datos en localStorage
             const { token, user } = response.data;
             if (token && user) {
                 localStorage.setItem('token', token);
-                // Guardamos el objeto de usuario completo (incluye id, nombre, rol)
                 localStorage.setItem('user', JSON.stringify(user)); 
                 
                 message.success(`¡Bienvenido, ${user.nombre}!`);
 
-                // 4. Usamos navigate para redirigir
                 navigate('/home'); 
             } else {
                 throw new Error("La respuesta del servidor no incluyó el token o los datos del usuario.");

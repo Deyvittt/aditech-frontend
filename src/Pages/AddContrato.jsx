@@ -38,22 +38,18 @@ const AddContrato = () => {
 
     const fetchClientes = async () => {
         try {
-            // Quitamos diagonal por si acaso y verificamos el endpoint
-            const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}enlaces`, { // Cambié a /enlaces general para probar, o usa /estatus/1 si estás seguro
+            const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}enlaces`, { 
                 headers: { Authorization: `Bearer ${token}` }
             });
             
-            // Ajuste robusto para leer la respuesta (puede venir en .enlaces o directo)
             const clientes = response.data.enlaces || response.data || [];
             
             setClienteOptions(clientes.map(c => ({ 
-                // Buscamos idPersona (nuevo) o id (viejo)
                 value: c.idPersona || c.id, 
                 label: `${c.nombre} ${c.apellidoP} ${c.apellidoM}` 
             })));
         } catch (error) {
             console.error('Error fetching clients:', error);
-            // message.error('Error al cargar clientes'); // Opcional: comentar para no molestar si falla
         }
     };
 
@@ -62,7 +58,6 @@ const AddContrato = () => {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/tipos-contrato`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            // Validación extra
             const lista = response.data.tipoContrato || [];
             setTipoContratoOptions(lista.map(t => ({ value: t.id, label: t.nombre })));
         } catch (error) {
@@ -103,7 +98,6 @@ const AddContrato = () => {
 
     const onFinish = async (values) => {
         setLoading(true);
-        // Obtener usuario del localStorage
         const userStorage = JSON.parse(localStorage.getItem('user'));
         const userId = userStorage ? userStorage.idUsuario : 1; 
 
@@ -112,7 +106,7 @@ const AddContrato = () => {
             estatus: 1,
             descripcion: values.descripcion,
             fechaContrato: values.fechaContrato.format('YYYY-MM-DD'),
-            id_user: userId, // Usamos el ID real del usuario logueado
+            id_user: userId, 
             id_versionContrato: values.versionContrato,
             ubicacion: values.tipoInstalacion,
             id_tipoContrato: values.tipoContrato,

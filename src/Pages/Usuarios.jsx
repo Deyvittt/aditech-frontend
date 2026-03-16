@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Cookies from "js-cookie";
 import { jwtDecode } from "jwt-decode";
-import LoadingSpinner from "../components/LoadingSpinner"; // Asegúrate de tener este componente
+import LoadingSpinner from "../components/LoadingSpinner";
 import EditUserDrawer from '../components/EditUserDrawer';
 
 const { Title } = Typography;
@@ -16,35 +16,30 @@ const Usuarios = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [loading, setLoading] = useState(true);
     
-    // Estado para los usuarios REALES de la BD
     const [usuariosData, setUsuariosData] = useState([]);
     const [filteredUsers, setFilteredUsers] = useState([]);
 
     const [drawerVisible, setDrawerVisible] = useState(false);
     const [selectedUser, setSelectedUser] = useState(null);
 
-    // Seguridad RBAC
     const token = Cookies.get('token');
     const [userRole, setUserRole] = useState('');
 
     useEffect(() => {
         if (token) {
             const decoded = jwtDecode(token);
-            setUserRole(decoded.rol); // Obtenemos el rol del usuario logueado
+            setUserRole(decoded.rol); 
         }
         fetchUsuarios();
     }, [token]);
 
-    // --- 1. Obtener Usuarios de la BD ---
     const fetchUsuarios = async () => {
         try {
             setLoading(true);
-            // Ajusta la ruta si tu backend usa '/users' o '/usuarios'
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}usuarios`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             
-            // Asumiendo que el backend devuelve un array directo o { usuarios: [...] }
             const data = response.data.usuarios || response.data || [];
             setUsuariosData(data);
             setFilteredUsers(data);
@@ -56,7 +51,6 @@ const Usuarios = () => {
         }
     };
 
-    // --- 2. Filtrado en tiempo real ---
     const handleSearch = (e) => {
         const value = e.target.value.toLowerCase();
         setSearchTerm(value);
@@ -173,35 +167,30 @@ const Usuarios = () => {
     );
 };
 
-// --- Componente de Tarjeta Actualizado ---
 const UserCard = ({ usuario, onEditClick, onDeleteClick, currentUserRole }) => {
-    // Concatenar nombre completo
     const nombreCompleto = `${usuario.nombre} ${usuario.apellidoP} ${usuario.apellidoM || ''}`;
 
-    // Color del tag según el rol
     const getRolColor = (rol) => {
         if (rol === 'Superusuario') return 'red';
         if (rol === 'Normal') return 'blue';
-        return 'green'; // Lector
+        return 'green';
     };
 
     return (
         <Card
             hoverable
             actions={[
-                // Botón Editar (Superusuario y Normal)
                 (currentUserRole === 'Superusuario' || currentUserRole === 'Normal') && (
                     <Button type="text" icon={<EditOutlined />} onClick={() => onEditClick(usuario)}>
                         Editar
                     </Button>
                 ),
-                // Botón Eliminar (SOLO Superusuario)
                 (currentUserRole === 'Superusuario') && (
                     <Button type="text" danger icon={<DeleteOutlined />} onClick={() => onDeleteClick(usuario.id)}>
                         Eliminar
                     </Button>
                 )
-            ].filter(Boolean)} // Filtra los 'false' si el rol no cumple
+            ].filter(Boolean)} 
         >
             <Card.Meta
                 avatar={<UserOutlined style={{ fontSize: 24, color: '#1890ff', backgroundColor: '#e6f7ff', padding: 8, borderRadius: '50%' }} />}

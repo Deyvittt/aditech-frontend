@@ -6,13 +6,11 @@ import moment from 'moment';
 const { Title, Text } = Typography;
 
 const CardServicios = () => {
-    // Datos de ejemplo
     const tipoDiagnostico = "Asesoría";
     const serviciosHoy = 56;
     const serviciosMesActual = 56;
     const serviciosTrimestreActual = 56;
 
-    // Obtener la fecha de hoy, mes actual y trimestre actual
     const fechaHoy = moment().format('DD/MM/YYYY');
     const mesActual = moment().format('MMMM YYYY');
     const trimestreActual = `Q${Math.ceil((moment().month() + 1) / 3)} ${moment().year()}`;

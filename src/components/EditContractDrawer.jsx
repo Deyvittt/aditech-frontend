@@ -3,7 +3,7 @@ import { Drawer, Form, Button, Col, Row, Input, Select, DatePicker, Space, Popco
 import { CloseOutlined, DeleteOutlined, CheckOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import axios from 'axios';
-import Cookies from 'js-cookie'; // Importa js-cookie para manejar cookies
+import Cookies from 'js-cookie'; 
 
 const { Option } = Select;
 
@@ -13,7 +13,7 @@ const EditContractDrawer = ({ contrato, visible, onClose, onSave, onDelete }) =>
     const [versionContratoOptions, setVersionContratoOptions] = useState([]);
     const [tipoInstalacionOptions, setTipoInstalacionOptions] = useState([]);
 
-    const token = Cookies.get('token'); // Obtén el token desde las cookies
+    const token = Cookies.get('token'); 
 
     useEffect(() => {
         if (visible && contrato) {
@@ -32,7 +32,7 @@ const EditContractDrawer = ({ contrato, visible, onClose, onSave, onDelete }) =>
         try {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/tipos-contrato`, {
                 headers: {
-                    Authorization: `Bearer ${token}` // Agregar el token en los headers
+                    Authorization: `Bearer ${token}`
                 }
             });
             const tiposContrato = response.data.tipoContrato;
@@ -51,7 +51,7 @@ const EditContractDrawer = ({ contrato, visible, onClose, onSave, onDelete }) =>
         try {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/versiones/${tipoContratoId}`, {
                 headers: {
-                    Authorization: `Bearer ${token}` // Agregar el token en los headers
+                    Authorization: `Bearer ${token}` 
                 }
             });
             const versiones = response.data.versiones;
@@ -70,7 +70,7 @@ const EditContractDrawer = ({ contrato, visible, onClose, onSave, onDelete }) =>
         try {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/tipos-instalacion`, {
                 headers: {
-                    Authorization: `Bearer ${token}` // Agregar el token en los headers
+                    Authorization: `Bearer ${token}`
                 }
             });
             const tipoInstalacion = response.data.tipoInstalacion;
@@ -101,7 +101,7 @@ const EditContractDrawer = ({ contrato, visible, onClose, onSave, onDelete }) =>
         try {
             const response = await axios.patch(`${process.env.REACT_APP_BACKEND_URI}contratos/${contrato.key}`, updatedFields, {
                 headers: {
-                    Authorization: `Bearer ${token}` // Agregar el token en los headers
+                    Authorization: `Bearer ${token}` 
                 }
             });
             message.success('Contrato actualizado exitosamente');
@@ -151,7 +151,7 @@ const EditContractDrawer = ({ contrato, visible, onClose, onSave, onDelete }) =>
         try {
             await axios.delete(`${process.env.REACT_APP_BACKEND_URI}contratos/${contrato.key}`, {
                 headers: {
-                    Authorization: `Bearer ${token}` // Agregar el token en los headers
+                    Authorization: `Bearer ${token}` 
                 }
             });
             message.success('Contrato eliminado exitosamente');

@@ -47,7 +47,6 @@ const Register = () => {
         },
     });
 
-    // Carga inicial
     useEffect(() => {
         const fetchCatalogosIniciales = async () => {
             try {
@@ -76,7 +75,6 @@ const Register = () => {
         fetchCatalogosIniciales();
     }, [token]);
 
-    // Funciones de carga dinámica
     const getDirecciones = async (dependenciaId) => {
         try {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}direcciones/dependencias/${dependenciaId}`, {
@@ -148,13 +146,11 @@ const Register = () => {
     if (loading) return <LoadingSpinner />;
 
     return (
-        // --- ESTILO AJUSTADO PARA PARECERSE A 'ADD ENLACE' ---
-        <div style={{ padding: '24px', marginTop: '64px' }}> {/* Margen superior para el Header */}
+        <div style={{ padding: '24px', marginTop: '64px' }}>
             
             <Title level={2}>Registrar Nuevo Usuario</Title>
             <Divider style={{ marginBottom: '24px' }}/>
 
-            {/* Card sin borde para integrarse al fondo, o con borde sutil */}
             <Card bordered={false} style={{ width: '100%', borderRadius: '8px' }}> 
                 <Form
                     name="register"
@@ -162,7 +158,7 @@ const Register = () => {
                     initialValues={{ remember: true }}
                     onFinish={onFinish}
                 >
-                    {/* SECCIÓN: INFORMACIÓN PERSONAL */}
+                    
                     <h4 style={{ color: '#1890ff', marginBottom: '16px' }}>Información Personal</h4>
                     <Row gutter={24}>
                         <Col xs={24} sm={12}>
@@ -219,7 +215,7 @@ const Register = () => {
 
                     <Divider dashed />
 
-                    {/* SECCIÓN: UBICACIÓN Y CARGO */}
+                    
                     <h4 style={{ color: '#1890ff', marginBottom: '16px' }}>Ubicación y Cargo</h4>
                     <Row gutter={24}>
                         <Col xs={24} sm={12}>
@@ -280,7 +276,7 @@ const Register = () => {
 
                     <Divider dashed />
 
-                    {/* SECCIÓN: CUENTA DE ACCESO */}
+                    
                     <h4 style={{ color: '#1890ff', marginBottom: '16px' }}>Datos de Acceso</h4>
                     <Row gutter={24}>
                         <Col xs={24} sm={8}>

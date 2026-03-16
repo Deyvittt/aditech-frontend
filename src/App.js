@@ -68,7 +68,7 @@ function App() {
                     
                     <Route path="viewAllContrato/:id" element={<Render><ViewAllContrato/></Render>}/>
                     
-                    {/* --- CORREGIDO: 'A' Mayúscula para que coincida --- */}
+            
                     <Route path="viewAllEnlace/:id" element={<Render><ViewAllEnlace/></Render>}/>
                     
                     <Route path="viewServicio/:id" element={<Render><ViewServicio/></Render>}/>

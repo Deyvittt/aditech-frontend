@@ -10,9 +10,9 @@ const NotFound = () => {
         const cookie = Cookies.get('token');
 
         if (cookie) {
-            navigate('/home'); // Redirige al home si hay una sesión iniciada
+            navigate('/home'); 
         } else {
-            navigate('/login'); // Redirige al login si no hay sesión
+            navigate('/login');
         }
     };
 

@@ -26,7 +26,6 @@ const AllContratos = () => {
     const token = Cookies.get('token');
 
     useEffect(() => {
-        // Validación simple de token antes de cargar
         if (!token) {
             navigate('/login');
             return;
@@ -78,7 +77,6 @@ const AllContratos = () => {
 
     const fetchTipoContratos = async () => {
         try {
-            // CORREGIDO: Agregado header de Auth
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/tipos-contrato`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -93,7 +91,6 @@ const AllContratos = () => {
                         key: `tipo-${tipoContrato.id}`,
                     };
                 } else {
-                    // CORREGIDO: Agregado header de Auth
                     const versionesResponse = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/versiones/${tipoContrato.id}`, {
                         headers: { Authorization: `Bearer ${token}` }
                     });
@@ -115,13 +112,11 @@ const AllContratos = () => {
             setTreeData(resolvedTreeData);
         } catch (error) {
             console.error('Error al obtener los tipos de contrato:', error);
-            // message.error('Hubo un error al obtener los tipos de contrato'); // Opcional
         }
     };
 
     const fetchTipoInstalacion = async () => {
         try {
-            // CORREGIDO: Agregado header de Auth
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/tipos-instalacion`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -130,7 +125,6 @@ const AllContratos = () => {
             setTipoInstalacionOptions(tipoInstalacion);
         } catch (error) {
             console.error('Error al obtener los tipos de instalación:', error);
-            // message.error('Hubo un error al obtener los tipos de instalación'); // Opcional
         }
     };
 

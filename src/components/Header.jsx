@@ -49,7 +49,7 @@ const AppHeader = () => {
             padding: '0 20px', 
             display: 'flex', 
             alignItems: 'center', 
-            justifyContent: 'space-between', // ESTO SEPARA LOS 3 ELEMENTOS
+            justifyContent: 'space-between', 
             boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
             position: 'sticky',
             top: 0,
@@ -58,12 +58,12 @@ const AppHeader = () => {
             lineHeight: '64px',
             width: '100%'
         }}>
-            {/* 1. LOGO (Izquierda - Ancho fijo para no moverse) */}
+            {/* 1. LOGO */}
             <div style={{ display: 'flex', alignItems: 'center', width: '200px' }}>
                 <img src={logo} alt="Logo" style={{ height: '45px', objectFit: 'contain' }} />
             </div>
 
-            {/* 2. MENÚ CENTRAL (Flexible) */}
+            {/* 2. MENÚ CENTRAL*/}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
                 <Menu 
                     mode="horizontal" 
@@ -95,7 +95,7 @@ const AppHeader = () => {
                 </Menu>
             </div>
 
-            {/* 3. PERFIL USUARIO (Derecha - Ancho fijo) */}
+            {/* 3. PERFIL USUARIO*/}
             <div style={{ width: '200px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
                 <Dropdown overlay={userMenu} trigger={['click']}>
                     <div style={{ 

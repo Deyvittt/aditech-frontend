@@ -16,7 +16,6 @@
 }
 
 .custom-radio-button input[type="radio"] {
-  /* Ocultamos el radio button original de HTML */
   display: none;
 }
 
@@ -24,7 +23,6 @@
   color: rgba(0, 0, 0, 0.88);
 }
 
-/* ESTILO CUANDO ESTÁ SELECCIONADO */
 .custom-radio-button.checked {
   background-color: #1677ff;
   border-color: #1677ff;

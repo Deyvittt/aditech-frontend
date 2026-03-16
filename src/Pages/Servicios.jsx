@@ -53,7 +53,6 @@ const Servicios = () => {
 
     const handleViewDetails = (id) => navigate(`/viewServicio/${id}`);
 
-    // --- FUNCIÓN DE ELIMINAR CORREGIDA ---
     const handleDelete = (id) => {
         confirm({
             title: '¿Eliminar servicio?',
@@ -64,14 +63,12 @@ const Servicios = () => {
             cancelText: 'Cancelar',
             onOk: async () => {
                 try {
-                    // Llamada real a la API
                     await axios.delete(`${process.env.REACT_APP_BACKEND_URI}servicios/${id}`, {
                         headers: { Authorization: `Bearer ${token}` }
                     });
                     
                     message.success("Servicio eliminado correctamente");
                     
-                    // Actualizamos la tabla filtrando el eliminado
                     const newData = originalData.filter(item => item.id !== id);
                     setOriginalData(newData);
                     setFilteredData(newData);
@@ -140,9 +137,9 @@ const Servicios = () => {
             render: (estado) => {
                 let color = 'default';
                 let text = estado || 'Desconocido';
-                if (text === 'Concluido') color = 'success'; // Verde
-                if (text === 'En Seguimiento') color = 'warning'; // Naranja
-                if (text === 'Cancelado') color = 'error'; // Rojo
+                if (text === 'Concluido') color = 'success';
+                if (text === 'En Seguimiento') color = 'warning';
+                if (text === 'Cancelado') color = 'error'; 
                 
                 return <Tag color={color} style={{ width: '100%', textAlign: 'center', fontSize: '13px', padding: '4px 0' }}>{text.toUpperCase()}</Tag>;
             }

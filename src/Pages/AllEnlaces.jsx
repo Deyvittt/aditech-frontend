@@ -308,22 +308,21 @@ const AllEnlaces = () => {
                 pagination={{ position: ['bottomRight'], pageSize: 10 }}
                 bordered
                 
-                // --- AQUÍ ESTÁ EL ÚNICO CAMBIO: LA LÓGICA DE COLOR COMPLETA ---
                 rowClassName={(record) => {
                     if (!record.contratos || record.contratos.length === 0) {
-                        return ''; // Sin color si no tiene contratos
+                        return ''; 
                     }
                     const tieneActivos = record.contratos.some(c => c.estatus === 1);
                     const tieneInactivos = record.contratos.some(c => c.estatus !== 1);
 
                     if (tieneActivos && tieneInactivos) {
-                        return 'fila-mixta'; // Naranja para estatus mixto
+                        return 'fila-mixta'; 
                     }
                     if (tieneActivos) {
-                        return 'fila-activa'; // Verde si solo tiene activos
+                        return 'fila-activa'; 
                     }
                     if (tieneInactivos) {
-                        return 'fila-inactiva'; // Rojo si solo tiene inactivos
+                        return 'fila-inactiva';
                     }
                     return '';
                 }}

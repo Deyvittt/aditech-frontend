@@ -82,7 +82,6 @@ const Sidebar = ({ onCollapse }) => {
             <Menu
                 theme="dark"
                 mode="inline"
-                // Esto selecciona la opción basada en la URL actual
                 defaultSelectedKeys={[location.pathname]}
                 selectedKeys={[location.pathname]}
                 style={{ background: '#001529', borderRight: 0 }}
@@ -125,19 +124,16 @@ const Sidebar = ({ onCollapse }) => {
                 </SubMenu>
 
                 <SubMenu key="avanzados" icon={<SettingOutlined />} title="Gestión Global">
-                    {/* --- CORRECCIÓN AQUÍ: Claves idénticas a las rutas --- */}
                     
-                    {/* Si tu ruta es /allenlaces (todo minúscula) */}
                     <Menu.Item key="/allenlaces" icon={<FileTextOutlined />}>
                         <Link to="/allenlaces">Todo: Enlaces</Link>
                     </Menu.Item>
                     
-                    {/* Si tu ruta es /allContratos (camelCase) */}
                     <Menu.Item key="/allContratos" icon={<FileProtectOutlined />}>
                         <Link to="/allContratos">Todo: Contratos</Link>
                     </Menu.Item>
                     
-                    {/* Si tu ruta es /allServicios (camelCase) */}
+                    
                     <Menu.Item key="/allServicios" icon={<ProfileOutlined />}>
                         <Link to="/allServicios">Todo: Servicios</Link>
                     </Menu.Item>

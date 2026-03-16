@@ -97,9 +97,7 @@ const Enlaces = () => {
                 direccion: enlace.direccion,
                 cargo: enlace.cargo,
                 
-                // --- CAMBIO 1: Guardamos el estatus del propio enlace ---
                 estatusEnlace: enlace.estatus, 
-                // --------------------------------------------------------
 
                 contratos: contratosData.filter(contrato => contrato.enlaceId === enlace.id),
             }));
@@ -278,16 +276,12 @@ const Enlaces = () => {
                 pagination={{ position: ['bottomRight'], pageSize: 10 }}
                 bordered
                 
-                // --- CAMBIO 2: Lógica de color CORREGIDA ---
                 rowClassName={(record) => {
-                    // 1. Si NO tiene contratos (es nuevo), usamos su propio estatus
                     if (!record.contratos || record.contratos.length === 0) {
-                        // Si estatusEnlace es 1 (Activo), va verde.
                         if (record.estatusEnlace === 1) return 'fila-activa';
-                        return ''; // Si no, blanco
+                        return ''; 
                     }
 
-                    // 2. Si SÍ tiene contratos, usamos la lógica mixta
                     const tieneActivos = record.contratos.some(c => c.estatus === 1);
                     const tieneInactivos = record.contratos.some(c => c.estatus !== 1);
 

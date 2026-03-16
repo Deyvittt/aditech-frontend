@@ -58,18 +58,15 @@ const ViewAllEnlace = () => {
     const [drawerVisible, setDrawerVisible] = useState(false);
     const [estatus, setEstatus] = useState(null);
 
-    // --- FUNCIÓN DE CARGA DE DATOS ---
     const fetchData = async () => {
         try {
-            // URL CORRECTA: Sin la palabra "detallados"
             const urlReal = `${process.env.REACT_APP_BACKEND_URI}enlaces/completo/${id}`;
-            console.log("🔥 CARGANDO URL REAL:", urlReal);
+            console.log("CARGANDO URL REAL:", urlReal);
 
             const enlaceResponse = await axios.get(urlReal, {
                 headers: { Authorization: `Bearer ${token}` }
             });
 
-            // LOGICA ROBUSTA: Si viene en .enlace o directo
             const enlace = enlaceResponse.data.enlace || enlaceResponse.data;
 
             if (!enlace) throw new Error("No se encontraron datos en la respuesta");
@@ -80,7 +77,7 @@ const ViewAllEnlace = () => {
                 apellidoMaterno: enlace.apellidoM,
                 correo: enlace.correo,
                 telefono: enlace.telefono,
-                dependencia: enlace.dependenciaId || enlace.dependencia, // Maneja ambos casos
+                dependencia: enlace.dependenciaId || enlace.dependencia,
                 direccion: enlace.direccionId || enlace.direccion,
                 adscripcion: enlace.adscripcionId || enlace.adscripcion,
                 cargo: enlace.cargoId || enlace.cargo,
@@ -88,13 +85,11 @@ const ViewAllEnlace = () => {
             });
 
             setEstatus(enlace.estatus);
-            // Cargar catalogos
             await loadDropdownOptions(enlace.dependenciaId, enlace.direccionId);
             setLoading(false);
 
         } catch (error) {
             console.error('Error fetch data:', error);
-            // Si es 404 real del backend, avisamos
             if (error.response && error.response.status === 404) {
                 message.error('No se encontró el enlace solicitado.');
             }
@@ -247,7 +242,6 @@ const ViewAllEnlace = () => {
         <div style={{padding: "24px"}}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
-                    {/* --- TÍTULO MODIFICADO PARA VERIFICAR ACTUALIZACIÓN --- */}
                     <Title level={3} style={{ margin: 0 }}>Detalles DEL ENLACE (V2)</Title>
                     <div style={{ marginLeft: "24px" }}>{renderStatusTag(estatus)}</div>
                 </div>

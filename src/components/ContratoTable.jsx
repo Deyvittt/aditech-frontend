@@ -20,7 +20,6 @@ const ContratoTable = ({ contratoId, onRestore }) => {
                     },
                 });
 
-                // Verifica si la respuesta contiene 'contratos'
                 if (response.data && response.data.contratos) {
                     setContratos(response.data.contratos);
                 } else {
@@ -30,10 +29,8 @@ const ContratoTable = ({ contratoId, onRestore }) => {
                 setLoading(false);
             } catch (error) {
                 if (error.response && error.response.status === 404) {
-                    // Si es un error 404, simplemente ignóralo
                     console.warn('No se encontraron contratos modificados.');
                 } else {
-                    // Manejar otros errores
                     console.error('Error al obtener los datos del contrat:', error);
                     message.error('Hubo un error al obtener los datos del contrato.');
                 }
@@ -49,7 +46,7 @@ const ContratoTable = ({ contratoId, onRestore }) => {
     const handleRestore = async (modifiedId) => {
         try {
             const response = await axios.patch(`${process.env.REACT_APP_BACKEND_URI}contratos/restore/modified`, {
-                modifiedId: modifiedId // Enviar el modifiedId como parte del cuerpo de la solicitud
+                modifiedId: modifiedId 
             }, {
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -58,7 +55,7 @@ const ContratoTable = ({ contratoId, onRestore }) => {
 
             if (response.status === 200) {
                 message.success('Contrato restaurado correctamente');
-                onRestore(); // Llamar a la función pasada como prop para recargar datos
+                onRestore(); 
             } else {
                 message.error('Error al restaurar el contrato');
             }
@@ -123,7 +120,7 @@ const ContratoTable = ({ contratoId, onRestore }) => {
             render: (text, record) => (
                 <Popconfirm
                     title="¿Estás seguro de que deseas restaurar este contrato?"
-                    onConfirm={() => handleRestore(record.id)} // Aquí se pasa el id de la modificación
+                    onConfirm={() => handleRestore(record.id)}
                     okText="Sí"
                     cancelText="No"
                     okButtonProps={{ style: { backgroundColor: 'orange', borderColor: 'orange' } }}
@@ -150,7 +147,7 @@ const ContratoTable = ({ contratoId, onRestore }) => {
             <Text style={{ fontSize: "20px", marginBottom: "24px" }}>Historial de modificaciones</Text>
             <Table
                 columns={columns}
-                dataSource={contratos} // Pasar los datos del contrato como array
+                dataSource={contratos}
                 rowKey="id"
                 expandable={{ expandedRowRender }}
                 pagination={true}

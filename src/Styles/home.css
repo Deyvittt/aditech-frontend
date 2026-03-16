@@ -18,22 +18,18 @@
     font-size: 18px;
 }
 
-/* Estilos para el contenedor del Dashboard */
 .home-container {
     padding-top: 75px;
     
 }
 
-/* Estilo para cada tarjeta de estadística */
 .dashboard-card {
     background: #ffffff;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    /* Usamos !important para asegurarnos de que sobreescriba los estilos de AntD */
     padding: 16px !important; 
 }
 
-/* Contenedor circular para el ícono */
 .card-icon-wrapper {
     font-size: 28px;
     padding: 16px;
@@ -44,12 +40,10 @@
     color: #fff;
 }
 
-/* Colores específicos para cada ícono */
-.icon-today { background-color: #52c41a; } /* Verde */
-.icon-yesterday { background-color: #faad14; } /* Naranja */
-.icon-month { background-color: #1890ff; } /* Azul */
+.icon-today { background-color: #52c41a; }
+.icon-yesterday { background-color: #faad14; } 
+.icon-month { background-color: #1890ff; } 
 
-/* Estilo para el título pequeño de la tarjeta */
 .card-title {
     color: #8c8c8c;
     font-size: 14px;
@@ -57,7 +51,6 @@
     margin-bottom: 4px;
 }
 
-/* Estilo para el número grande */
 .stat-number {
     margin-top: 0 !important;
     font-weight: 600 !important;

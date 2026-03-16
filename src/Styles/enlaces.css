@@ -1,7 +1,6 @@
 .fila-activa {
-    background-color: #f6ffed; /* El verde clarito */
+    background-color: #f6ffed; 
 }
-/* Opcional: Para que se vea más verde cuando pasas el mouse */
 .fila-activa:hover > td {
     background-color: #d9f7be !important;
 }

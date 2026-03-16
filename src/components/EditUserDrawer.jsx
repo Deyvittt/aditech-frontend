@@ -9,17 +9,14 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
     const [form] = Form.useForm();
     const token = Cookies.get('token');
 
-    // Estados de catálogos
     const [cargos, setCargos] = useState([]);
     const [dependencias, setDependencias] = useState([]);
     
-    // Estos se llenan dinámicamente
     const [direcciones, setDirecciones] = useState([]);
     const [departamentos, setDepartamentos] = useState([]);
     
     const [loadingCatalogos, setLoadingCatalogos] = useState(false);
 
-    // 1. CARGA INICIAL (Solo Cargos y Dependencias Raíz)
     useEffect(() => {
         const fetchIniciales = async () => {
             if (!visible) return;
@@ -45,7 +42,6 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
         fetchIniciales();
     }, [visible, token]);
 
-    // 2. FUNCIONES DE CARGA EN CASCADA (Igual que en Registrar)
     const getDirecciones = async (dependenciaId) => {
         try {
             const res = await axios.get(`${process.env.REACT_APP_BACKEND_URI}direcciones/dependencias/${dependenciaId}`, {
@@ -53,7 +49,7 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
             });
             const lista = res.data.direcciones || res.data || [];
             setDirecciones(lista);
-            return lista; // Retornamos para usarlo en la carga inicial
+            return lista; 
         } catch (error) { console.error(error); return []; }
     };
 
@@ -68,7 +64,6 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
         } catch (error) { console.error(error); return []; }
     };
 
-    // 3. HANDLERS DE CAMBIO (Limpian los siguientes niveles)
     const handleDependenciaChange = async (val) => {
         form.setFieldsValue({ direccionId: null, departamentoId: null });
         setDirecciones([]);
@@ -82,18 +77,13 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
         await getDepartamentos(val);
     };
 
-    // 4. LLENAR FORMULARIO AL ABRIR (Y cargar las cascadas correspondientes)
     useEffect(() => {
         const cargarDatosUsuario = async () => {
             if (usuario && visible) {
-                // IDs iniciales
                 const depId = usuario.dependenciaId || usuario.dependencia; 
-                // Nota: Si tu usuario no tiene 'dependenciaId' guardado, tendrás que seleccionarla manual.
                 
                 const dirId = usuario.direccionId || usuario.direccion; 
-                // Lo mismo para dirección.
 
-                // Intentamos cargar las cascadas si tenemos los IDs
                 if (depId) {
                     await getDirecciones(depId);
                     if (dirId) {
@@ -101,7 +91,6 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
                     }
                 }
 
-                // Llenamos el form
                 form.setFieldsValue({
                     ...usuario,
                     cargoId: usuario.cargoId || usuario.cargoAdministrativo,
@@ -119,7 +108,6 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
             onSave({ 
                 ...usuario, 
                 ...values,
-                // Mapeamos para el backend
                 cargo: values.cargoId, 
                 departamento: values.departamentoId
             });
@@ -196,14 +184,14 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
                         </Form.Item>
                     </Col>
 
-                    {/* 2. DIRECCIÓN (¡NUEVO!) */}
+                    {/* 2. DIRECCIÓN */}
                     <Col span={24}>
                         <Form.Item name="direccionId" label="Dirección" rules={[{ required: true, message: 'Selecciona dirección' }]}>
                             <Select 
                                 placeholder="Selecciona..." 
                                 loading={loadingCatalogos} 
                                 onChange={handleDireccionChange}
-                                disabled={!direcciones.length} // Se activa al elegir dependencia
+                                disabled={!direcciones.length}
                                 showSearch 
                                 optionFilterProp="children"
                             >
@@ -222,7 +210,7 @@ const EditUserDrawer = ({ visible, onClose, usuario, onSave }) => {
                             <Select 
                                 placeholder="Selecciona..." 
                                 loading={loadingCatalogos} 
-                                disabled={!departamentos.length} // Se activa al elegir dirección
+                                disabled={!departamentos.length} 
                                 showSearch 
                                 optionFilterProp="children"
                             >

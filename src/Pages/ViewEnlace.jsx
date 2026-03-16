@@ -24,7 +24,6 @@ const ViewEnlace = () => {
     const [loading, setLoading] = useState(true);
     const [editable, setEditable] = useState(false);
     
-    // Datos y Opciones
     const [enlaceData, setEnlaceData] = useState({ contratos: [] });
     const [dependenciaOptions, setDependenciaOptions] = useState([]);
     const [direccionOptions, setDireccionOptions] = useState([]);
@@ -34,12 +33,10 @@ const ViewEnlace = () => {
     const [selectedContract, setSelectedContract] = useState(null);
     const [drawerVisible, setDrawerVisible] = useState(false);
 
-    // --- CARGA DE DATOS ---
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
             try {
-                // 1. Cargar Catálogos Base
                 const [depsRes, cargosRes] = await Promise.all([
                     axios.get(`${process.env.REACT_APP_BACKEND_URI}dependencias`, { headers: { Authorization: `Bearer ${token}` } }),
                     axios.get(`${process.env.REACT_APP_BACKEND_URI}cargos`, { headers: { Authorization: `Bearer ${token}` } })
@@ -57,7 +54,6 @@ const ViewEnlace = () => {
                     label: c.nombre || c.nombreCargo 
                 })));
 
-                // 2. Cargar Enlace
                 const enlaceRes = await axios.get(`${process.env.REACT_APP_BACKEND_URI}enlaces/completo/${id}`, { 
                     headers: { Authorization: `Bearer ${token}` } 
                 });
@@ -65,13 +61,11 @@ const ViewEnlace = () => {
                 const enlace = enlaceRes.data.enlace;
                 if (!enlace) throw new Error("No se encontraron datos");
 
-                // IDs para selects
                 const depId = enlace.dependenciaId || enlace.dependencia_id;
                 const dirId = enlace.direccionId || enlace.direccion_id;
                 const adscId = enlace.adscripcionId || enlace.adscripcion_id;
                 const carId = enlace.cargoId || enlace.cargo_id;
 
-                // 3. Cargar Listas Dependientes (Cascada)
                 if (depId) {
                     try {
                         const res = await axios.get(`${process.env.REACT_APP_BACKEND_URI}direcciones/dependencias/${depId}`, { headers: { Authorization: `Bearer ${token}` } });
@@ -94,17 +88,15 @@ const ViewEnlace = () => {
                     } catch (e) { console.error(e); }
                 }
 
-                // 4. Establecer valores en el formulario
                 setEnlaceData({
                     ...enlace,
                     dependencia: depId,
                     direccion: dirId,
                     adscripcion: adscId,
                     cargo: carId,
-                    contratos: [] // Se llenará con la otra petición
+                    contratos: [] 
                 });
 
-                // 5. Cargar Contratos
                 fetchContractsData();
 
             } catch (error) {
@@ -118,7 +110,6 @@ const ViewEnlace = () => {
         if (id && token) fetchData();
     }, [id, token]);
 
-    // --- FUNCIONES AUXILIARES ---
     const fetchContractsData = async () => {
         try {
             const res = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/detallados/enlaces/${id}`, { headers: { Authorization: `Bearer ${token}` } });
@@ -134,10 +125,9 @@ const ViewEnlace = () => {
                 descripcion: c.descripcion,
             }));
             setEnlaceData(prev => ({ ...prev, contratos: mapped }));
-        } catch (error) { /* Ignorar si no hay contratos */ }
+        } catch (error) { }
     };
 
-    // Manejadores de cambios en Selects (Cascada)
     const handleDependenciaChange = async (value) => {
         setEnlaceData(prev => ({ ...prev, dependencia: value, direccion: null, adscripcion: null }));
         try {
@@ -157,7 +147,6 @@ const ViewEnlace = () => {
 
     const handleSave = async () => {
         try {
-            // Payload para actualizar
             const payload = {
                 nombre: enlaceData.nombre,
                 apellidoPaterno: enlaceData.apellidoP,
@@ -258,7 +247,6 @@ const ViewEnlace = () => {
                 visible={drawerVisible}
                 onClose={() => setDrawerVisible(false)}
                 onSave={fetchContractsData}
-                // En ViewEnlace normal a veces no se permite borrar contratos, pero si quieres lo agregamos
             />
         </div>
     );

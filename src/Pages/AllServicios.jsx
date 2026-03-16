@@ -96,24 +96,21 @@ const AllServicios = () => {
             render: (_, record) => {
                 let color = 'default';
                 
-                // Usamos el texto del estado (Ej: "Concluido", "En Seguimiento")
-                // Si no viene, ponemos 'Desconocido'
+                
                 let text = record.estadoServicio || 'Desconocido';
                 
-                // Normalizamos a mayúsculas para evitar errores de tipeo
                 const estadoUpper = text.toUpperCase();
 
-                // Lógica de colores basada en el Estado del Servicio
                 if (estadoUpper === 'CONCLUIDO' || estadoUpper === 'FINALIZADO') {
                     color = 'green';
                 } else if (estadoUpper === 'EN SEGUIMIENTO' || estadoUpper === 'PENDIENTE') {
-                    color = 'gold'; // Naranja/Dorado
+                    color = 'gold';
                 } else if (estadoUpper === 'CANCELADO' || estadoUpper === 'ELIMINADO') {
                     color = 'red';
                 } else if (estadoUpper === 'ACTIVO') {
                     color = 'blue';
                 } else {
-                    color = 'default'; // Gris para desconocidos
+                    color = 'default'; 
                 }
                 
                 return <Tag color={color}>{text.toUpperCase()}</Tag>;

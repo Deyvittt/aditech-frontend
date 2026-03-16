@@ -47,20 +47,15 @@ const ViewAllContrato = () => {
 
     const fetchContrato = async () => {
         try {
-            // --- CORRECCIÓN AQUÍ: Quitamos "/detallados" ---
-            // Antes: .../contratos/detallados/${id}
-            // Ahora: .../contratos/${id}
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}contratos/${id}`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
             });
-            const contratoData = response.data.contrato || response.data; // Seguro por si acaso
+            const contratoData = response.data.contrato || response.data;
 
             if (!contratoData) throw new Error("No se encontraron datos");
 
-            // Buscamos el objeto completo del tipo de contrato para asegurar el match
-            // A veces viene como ID y a veces como nombre, ajustamos la lógica
             const tipoContrato = tipoContratoOptions.find(
                 option => option.label === contratoData.tipoContrato || option.value === contratoData.id_tipoContrato
             );
@@ -69,12 +64,11 @@ const ViewAllContrato = () => {
                 cliente: `${contratoData.nombreEnlace} ${contratoData.apellidoPEnlace} ${contratoData.apellidoMEnlace}`,
                 tipoContrato: tipoContrato ? tipoContrato.value : contratoData.id_tipoContrato,
                 fechaContrato: contratoData.fechaContrato ? moment(contratoData.fechaContrato) : null,
-                versionContrato: contratoData.id_versionContrato || contratoData.versionContrato, // Preferimos ID si existe
-                tipoInstalacion: contratoData.ubicacion, // Aquí 'ubicacion' suele ser el ID
+                versionContrato: contratoData.id_versionContrato || contratoData.versionContrato,
+                tipoInstalacion: contratoData.ubicacion,
                 descripcion: contratoData.descripcion,
             });
 
-            // Si tenemos el tipo, cargamos sus versiones
             if (tipoContrato) {
                 fetchVersionesContrato(tipoContrato.value);
             } else if (contratoData.id_tipoContrato) {
@@ -149,11 +143,10 @@ const ViewAllContrato = () => {
         try {
             const values = await form.validateFields();
             
-            // Lógica para enviar IDs correctamente
             const dataToSave = {
                 descripcion: values.descripcion,
                 fechaContrato: values.fechaContrato.format('YYYY-MM-DD'),
-                ubicacion: values.tipoInstalacion, // Asumiendo que el select tiene el ID
+                ubicacion: values.tipoInstalacion, 
                 id_tipoContrato: values.tipoContrato,
                 id_versionContrato: values.versionContrato,
             };
@@ -165,7 +158,7 @@ const ViewAllContrato = () => {
             if (response.status === 200) {
                 message.success('Contrato actualizado correctamente');
                 setIsEditing(false);
-                fetchContrato(); // Recargar datos para confirmar
+                fetchContrato(); 
             } else {
                 message.error('Error al actualizar el contrato');
             }
@@ -182,7 +175,7 @@ const ViewAllContrato = () => {
             });
             if (response.status === 200) {
                 message.success('Contrato eliminado correctamente');
-                navigate('/allContratos'); // Redirigir al borrar
+                navigate('/allContratos');
             } else {
                 message.error('Error al eliminar el contrato.');
             }
@@ -229,7 +222,7 @@ const ViewAllContrato = () => {
     const handleCancel = () => {
         if (isEditing) {
             setIsEditing(false);
-            fetchContrato(); // Restaurar valores originales
+            fetchContrato();
         } else {
             navigate('/allContratos');
         }
@@ -330,10 +323,7 @@ const ViewAllContrato = () => {
                 
                 <Divider />
                 
-                {/* --- IMPORTANTE: Si ContratoTable también falla, coméntalo como hicimos con EnlaceTable --- */}
-                {/* <div style={{ marginTop: "24px" }}>
-                    <ContratoTable contratoId={id} onRestore={handleRestore} />
-                </div> */}
+                
             </div>
             </div>
         </>

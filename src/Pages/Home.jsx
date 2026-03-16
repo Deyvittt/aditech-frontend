@@ -4,16 +4,13 @@ import { ClockCircleOutlined, RollbackOutlined, CalendarOutlined, BarChartOutlin
 import axios from 'axios';
 import Cookies from 'js-cookie';
 import LoadingSpinner from "../components/LoadingSpinner";
-// Importamos la librería de gráficas
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, CartesianGrid } from 'recharts';
 
 const { Title, Text } = Typography;
 
-// TU PALETA DE COLORES INSTITUCIONAL
 const COLORS = ['#009885', '#C90166', '#AE192D', '#D3C2B4', '#010101'];
 
 const Home = () => {
-    // 1. Estado inicial coincidiendo con la estructura de tu Backend
     const [stats, setStats] = useState({
         tarjetas: { hoy: 0, ayer: 0, mes: 0, total: 0 },
         graficaEstatus: [],
@@ -37,7 +34,6 @@ const Home = () => {
                 }
             } catch (error) {
                 console.error("Error al obtener las estadísticas:", error);
-                // Opcional: silenciar el error visual si es momentáneo
             } finally {
                 setLoading(false);
             }
@@ -55,10 +51,10 @@ const Home = () => {
                 Dashboard de Servicios
             </Title>
             
-            {/* --- SECCIÓN 1: TARJETAS (KPIs) --- */}
+            
             <Row gutter={[24, 24]} style={{ marginBottom: '30px' }}>
                 
-                {/* Tarjeta para HOY (Color Primario: Verde Teal) */}
+                
                 <Col xs={24} sm={12} md={8}>
                     <Card bordered={false} className="dashboard-card" hoverable style={{ borderTop: `4px solid ${COLORS[0]}` }}>
                         <Space align="center" size="large">
@@ -75,7 +71,7 @@ const Home = () => {
                     </Card>
                 </Col>
 
-                {/* Tarjeta para AYER (Color: Beige/Dorado) */}
+                
                 <Col xs={24} sm={12} md={8}>
                     <Card bordered={false} className="dashboard-card" hoverable style={{ borderTop: `4px solid ${COLORS[3]}` }}>
                         <Space align="center" size="large">
@@ -92,7 +88,7 @@ const Home = () => {
                     </Card>
                 </Col>
 
-                {/* Tarjeta para MES (Color: Magenta) */}
+                
                 <Col xs={24} sm={12} md={8}>
                     <Card bordered={false} className="dashboard-card" hoverable style={{ borderTop: `4px solid ${COLORS[1]}` }}>
                         <Space align="center" size="large">
@@ -112,7 +108,7 @@ const Home = () => {
 
             <Divider />
 
-            {/* --- SECCIÓN 2: GRÁFICAS --- */}
+            
             <Row gutter={[24, 24]}>
                 
                 {/* GRÁFICA DE BARRAS: Productividad por Persona */}
@@ -145,7 +141,7 @@ const Home = () => {
                                     <Bar 
                                         name="Servicios Realizados" 
                                         dataKey="servicios" 
-                                        fill="#009885" // Color Verde Teal
+                                        fill="#009885" 
                                         radius={[0, 4, 4, 0]} 
                                         barSize={25}
                                     />
@@ -175,7 +171,7 @@ const Home = () => {
                                         dataKey="value"
                                         label={({ name, percent }) => `${(percent * 100).toFixed(0)}%`}
                                     >
-                                        {/* Mapeamos tu paleta de colores */}
+                                        
                                         {stats.graficaEstatus.map((entry, index) => (
                                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                         ))}

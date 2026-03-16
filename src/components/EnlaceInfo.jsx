@@ -1,5 +1,3 @@
-// En components/EnlaceInfo.jsx
-
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, message } from 'antd';
 import axios from 'axios';
@@ -11,32 +9,28 @@ const EnlaceInfo = ({ enlaceId }) => {
 
     useEffect(() => {
         const fetchEnlace = async () => {
-            // Asegurarnos de que solo se ejecute si tenemos un enlaceId
             if (!enlaceId) {
-                setEnlace(null); // Limpiamos si no hay ID
+                setEnlace(null); 
                 return;
             }
 
             try {
-                // --- ¡AQUÍ ESTÁ LA CORRECCIÓN! ---
-                // Quitamos el "/detallados" de la URL
                 const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}enlaces/completo/${enlaceId}`, {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 });
-                // ----------------------------------
 
                 setEnlace(response.data.enlace);
             } catch (error) {
                 console.error('Error al obtener el enlace:', error);
                 message.error('Hubo un error al obtener la información del enlace');
-                setEnlace(null); // Ponemos null si hay error para no mostrar datos viejos
+                setEnlace(null); 
             }
         };
 
         fetchEnlace();
-    }, [enlaceId, token]); // Añadimos 'token' como dependencia
+    }, [enlaceId, token]); 
 
     if (!enlace) {
         return <p>Cargando información del enlace...</p>;

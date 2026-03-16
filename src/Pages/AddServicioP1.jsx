@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import {Table, Button, Input, Divider, Typography, Row, Col, Tooltip, message, TreeSelect, Select, Spin} from 'antd';
+import {Table, Button, Input, Divider, Typography, Row, Col, Tooltip, message, TreeSelect, Select} from 'antd';
 import { useNavigate } from 'react-router-dom';
-import { SearchOutlined, CopyOutlined, DownloadOutlined } from '@ant-design/icons';
+import { SearchOutlined, CopyOutlined } from '@ant-design/icons';
 import axios from 'axios';
 import Cookies from 'js-cookie';
-import * as XLSX from 'xlsx';
 import LoadingSpinner from "../components/LoadingSpinner";
 
 const { Title } = Typography;
@@ -63,7 +62,7 @@ const AddServicioP1 = () => {
         try {
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_URI}enlaces/detallados`, {
                 headers: {
-                    Authorization: `Bearer ${token}` // Agregar el token en los headers
+                    Authorization: `Bearer ${token}`
                 }
             });
             const enlacesData = response.data.enlaces;
@@ -152,14 +151,12 @@ const AddServicioP1 = () => {
     const filterData = (searchText, selectedTreeValues, selectedTipoInstalacion) => {
         let filtered = contracts;
 
-        // Filtrado por nombre
         if (searchText) {
             filtered = filtered.filter((item) =>
                 item.cliente.toLowerCase().includes(searchText.toLowerCase())
             );
         }
 
-        // Filtrado por tipo de contrato y versión de contrato (todos deben coincidir)
         if (selectedTreeValues.length > 0) {
             filtered = filtered.filter((item) =>
                 selectedTreeValues.every(value =>
@@ -168,7 +165,6 @@ const AddServicioP1 = () => {
             );
         }
 
-        // Filtrado por tipo de instalación
         if (selectedTipoInstalacion) {
             filtered = filtered.filter((item) =>
                 item.tipoInstalacion === selectedTipoInstalacion

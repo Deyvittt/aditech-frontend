@@ -12,7 +12,6 @@ const AddEnlace = () => {
     const navigate = useNavigate();
     const [form] = Form.useForm();
     
-    // Estados
     const [dependenciaOptions, setDependenciaOptions] = useState([]);
     const [direccionOptions, setDireccionOptions] = useState([]);
     const [departamentoOptions, setDepartamentoOptions] = useState([]);
@@ -25,7 +24,6 @@ const AddEnlace = () => {
     const token = Cookies.get('token');
 
     useEffect(() => {
-        // Validación de Rol
         const userData = localStorage.getItem('user');
         if (userData) {
             const user = JSON.parse(userData);
@@ -44,17 +42,15 @@ const AddEnlace = () => {
 
     const fetchCatalogosIniciales = async () => {
         try {
-            // Quitamos la diagonal final para asegurar compatibilidad
             const [resDeps, resCargos] = await Promise.all([
                 axios.get(`${process.env.REACT_APP_BACKEND_URI}dependencias`, { headers: { Authorization: `Bearer ${token}` } }),
                 axios.get(`${process.env.REACT_APP_BACKEND_URI}cargos`, { headers: { Authorization: `Bearer ${token}` } })
             ]);
 
-            // --- CORRECCIÓN DE MAPEO ---
             const deps = resDeps.data.dependencias || resDeps.data || [];
             setDependenciaOptions(deps.map(d => ({ 
-                value: d.idDependencia || d.id,       // Busca idDependencia O id
-                label: d.nombreDependencia || d.nombre // Busca nombreDependencia O nombre
+                value: d.idDependencia || d.id,
+                label: d.nombreDependencia || d.nombre
             })));
 
             const cargos = resCargos.data.cargos || resCargos.data || [];
@@ -78,7 +74,6 @@ const AddEnlace = () => {
             });
             const dirs = res.data.direcciones || [];
             
-            // --- CORRECCIÓN DE MAPEO DIRECCIONES ---
             setDireccionOptions(dirs.map(d => ({ 
                 value: d.idDireccion || d.id, 
                 label: d.nombreDireccion || d.nombre 
@@ -97,7 +92,6 @@ const AddEnlace = () => {
             });
             const deptos = res.data.departamentos || [];
             
-            // --- CORRECCIÓN DE MAPEO DEPARTAMENTOS ---
             setDepartamentoOptions(deptos.map(d => ({ 
                 value: d.idDepartamento || d.id, 
                 label: d.nombreDepartamento || d.nombre 
@@ -174,7 +168,7 @@ const AddEnlace = () => {
                     
                     {/* SECCIÓN: UBICACIÓN */}
                     <Title level={5} style={{ color: '#888', borderBottom: '1px solid #eee', paddingBottom: '10px', marginBottom: '20px' }}>
-                        🏢 Ubicación y Cargo
+                         Ubicación y Cargo
                     </Title>
                     <Row gutter={24}>
                         <Col xs={24} md={12}>
@@ -233,7 +227,7 @@ const AddEnlace = () => {
 
                     {/* SECCIÓN: DATOS PERSONALES */}
                     <Title level={5} style={{ color: '#888', borderBottom: '1px solid #eee', paddingBottom: '10px', marginBottom: '20px', marginTop: '20px' }}>
-                        👤 Datos Personales
+                         Datos Personales
                     </Title>
                     <Row gutter={24}>
                         <Col xs={24} md={8}>
